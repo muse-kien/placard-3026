@@ -11,12 +11,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The placard: one sentence, 205 characters, about the reusable
+// The placard: one sentence, 243 characters, about the reusable
 // canvas tote bag — the 2026 household object whose defining habit
-// was being hoarded by the dozen to curb waste, then forgotten in
-// car trunks while its owner bought one more at checkout.
+// was ritual accumulation: excavated as a nested cache of thirty
+// identical bags beneath a kitchen sink, acquired to curb waste and
+// never once carried. Curatorial voice, singular specimen, one
+// find-spot, one household.
 export const PLACARD =
-  "This unbleached canvas tote bag, circa 2026, was hoarded in household clusters of thirty to curb waste, yet spent its active life forgotten in car trunks while its owners bought a thirty-first at checkout.";
+  "Excavated beneath a 2026 kitchen sink, this unbleached canvas tote bag survived nested inside twenty-nine identical bags, a ritual cache assembled by a household that kept acquiring replacements for a waste-saving vessel it never once carried.";
 
 export const MAX_CHARS = 280;
 
@@ -29,8 +31,16 @@ function validate(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("placard must not be only white space");
   }
+  // Pure ASCII: byte length, code-point count and string length must
+  // agree, so no counter (bytes vs characters) can disagree.
+  if (!/^[\x00-\x7F]*$/.test(text)) {
+    throw new Error("placard must be pure ASCII");
+  }
   // Exactly one sentence: a single terminal period, no other
   // sentence-ending punctuation inside the text.
+  if (/[?!]/.test(text)) {
+    throw new Error("placard must not contain ? or !");
+  }
   const sentences = text.split(".").filter((part) => part.trim().length > 0);
   if (sentences.length !== 1 || !text.endsWith(".")) {
     throw new Error("placard must be exactly one sentence");

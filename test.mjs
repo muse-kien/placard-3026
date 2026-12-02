@@ -10,7 +10,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 
 const EXPECTED =
-  "This unbleached canvas tote bag, circa 2026, was hoarded in household clusters of thirty to curb waste, yet spent its active life forgotten in car trunks while its owners bought a thirty-first at checkout.";
+  "Excavated beneath a 2026 kitchen sink, this unbleached canvas tote bag survived nested inside twenty-nine identical bags, a ritual cache assembled by a household that kept acquiring replacements for a waste-saving vessel it never once carried.";
 
 function runOnce(dir) {
   execFileSync(process.execPath, ["main.ts"], {
